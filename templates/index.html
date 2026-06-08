@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Міні YouTube з категоріями</title>
+</head>
+<body>
+  <h1>Міні YouTube</h1>
+
+  <h2>Завантажити відео</h2>
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept="video/*">
+    <button type="submit">Завантажити</button>
+  </form>
+
+  <h2>🎬 Звичайні відео</h2>
+  <div>
+    {% for video in videos %}
+      <video controls width="400">
+        <source src="{{ url_for('serve_video', filename=video) }}" type="video/mp4">
+      </video>
+      <p>{{ video }}</p>
+    {% endfor %}
+  </div>
+
+  <h2>📱 Shorts</h2>
+  <div>
+    {% for short in shorts %}
+      <video controls width="250" height="450">
+        <source src="{{ url_for('serve_shorts', filename=short) }}" type="video/mp4">
+      </video>
+      <p>{{ short }}</p>
+    {% endfor %}
+  </div>
+</body>
+</html>
